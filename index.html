@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Imran Suhaimi · Studio 04, Kuala Lumpur</title>
+<meta name="description" content="Muhammad Imran Suhaimi, full-stack Laravel developer and IT Team Lead in Kuala Lumpur. Walk through the studio to see the work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0f12;--ink:#e9e4d8;--dim:#9aa39f;--amber:#ffb057;--line:rgba(233,228,216,.16);--glass:rgba(11,15,18,.82);
+  --mono:"JetBrains Mono",ui-monospace,Consolas,Menlo,monospace;--sans:"Space Grotesk",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--mono)}
+a{color:var(--amber)}
+h1,h2,h3{font-family:var(--sans);line-height:1.15;margin:0 0 .4em}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+
+/* ---------- text version: the whole portfolio as a plain page (also the no-WebGL fallback) ---------- */
+#doc{max-width:860px;margin:0 auto;padding:72px 22px 120px}
+#doc>section{padding:34px 0;border-top:1px solid var(--line)}
+#doc>section:first-child{border-top:0}
+#doc h1{font-size:clamp(34px,7vw,58px)}
+#doc h2{font-size:13px;font-family:var(--mono);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:1.2em}
+.lede{color:var(--amber);margin:0 0 1em}
+.portrait{width:132px;height:132px;object-fit:cover;border-radius:4px;float:right;margin:0 0 12px 18px;border:1px solid var(--line)}
+.facts,.stack,.links{list-style:none;padding:0;margin:1em 0;display:flex;flex-wrap:wrap;gap:8px}
+.facts li,.stack li{border:1px solid var(--line);padding:3px 10px;border-radius:3px;font-size:13px}
+.links a{display:inline-block;border:1px solid var(--amber);padding:6px 14px;border-radius:3px;text-decoration:none}
+.links a:hover{background:var(--amber);color:#14100a}
+.proj{padding:22px 0;border-top:1px dashed var(--line)}
+.proj img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:4px;display:block;margin-bottom:14px;background:#151b1f}
+.proj h3{font-size:26px}
+.meta{color:var(--dim);font-size:13px;margin:0 0 .3em}
+.tag{display:inline-block;font-size:12px;color:#14100a;background:var(--amber);padding:1px 8px;border-radius:2px;margin:0 0 .6em}
+.result{color:var(--amber);margin:.2em 0 .8em}
+dl{margin:0}
+dt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-top:.9em}
+dd{margin:0}
+.time{list-style:none;padding:0;margin:0}
+.time li{padding:10px 0;border-top:1px dashed var(--line)}
+.time li:first-child{border-top:0}
+.time b{font-family:var(--sans);font-size:18px;display:block}
+footer{color:var(--dim);font-size:12px;margin-top:30px}
+
+/* ---------- room mode ---------- */
+#room,#hud,#load{display:none}
+.room body{overflow:hidden;height:100dvh}
+.room #doc{display:none}
+.room #room{display:block;position:fixed;inset:0;width:100%;height:100%;touch-action:none;image-rendering:pixelated;cursor:grab}
+.room #room.point{cursor:pointer}
+.room #hud{display:block}
+.room #load{display:grid}
+/* T key / "Text" button: back to the plain page, with one button to return */
+.room.text body{overflow:auto;height:auto}
+.room.text #doc{display:block}
+.room.text #room,.room.text #hud{display:none}
+#back{display:none}
+.room.text #back{display:block;position:fixed;right:14px;top:14px;z-index:5}
+
+.chip{background:var(--glass);border:1px solid var(--line);padding:6px 12px;border-radius:3px;backdrop-filter:blur(8px);text-decoration:none;color:var(--ink);font-size:13px;white-space:nowrap}
+.chip:hover,.chip[aria-pressed=true]{border-color:var(--amber);color:var(--amber)}
+#who{position:fixed;left:16px;top:14px;pointer-events:none;text-shadow:0 1px 8px #000}
+#who b{font:700 18px var(--sans);display:block}
+#who span{font-size:12px;color:var(--dim)}
+#nav{position:fixed;right:14px;top:14px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:62vw}
+#bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:6px;max-width:calc(100vw - 16px);overflow-x:auto}
+#bar .chip:focus-visible{outline-offset:-2px}
+#hint{position:fixed;left:50%;bottom:62px;transform:translateX(-50%);font-size:12px;color:var(--dim);text-shadow:0 1px 6px #000;transition:opacity .6s;white-space:nowrap;pointer-events:none}
+#tip{position:fixed;pointer-events:none;background:var(--amber);color:#14100a;font-size:12px;font-weight:600;padding:2px 8px;border-radius:2px;transform:translate(14px,14px);display:none;z-index:3}
+#panel{position:fixed;right:14px;top:60px;bottom:62px;width:min(430px,calc(100vw - 28px));background:var(--glass);border:1px solid var(--line);border-radius:4px;backdrop-filter:blur(14px);display:none;flex-direction:column;z-index:4}
+#panel.open{display:flex}
+#panel header{display:flex;gap:6px;align-items:center;padding:8px;border-bottom:1px solid var(--line)}
+#panel header span{flex:1;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);padding-left:6px}
+#body{overflow:auto;padding:16px 18px 24px}
+#body>*{border:0;padding:0}
+#body h2{display:none}
+#body h1{font-size:30px}
+#load{position:fixed;inset:0;background:var(--bg);place-items:center;z-index:9;transition:opacity .8s}
+#load p{letter-spacing:.3em;text-transform:uppercase;font-size:12px;color:var(--amber);animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:.35}}
+@media (max-width:700px){
+  #who span{display:none}
+  #nav{top:44px;max-width:calc(100vw - 28px)}
+  #txt{order:-1}
+  #panel{top:auto;left:8px;right:8px;bottom:58px;width:auto;height:58dvh}
+  #hint{display:none}
+}
+@media (prefers-reduced-motion:reduce){#load p{animation:none}#load,#hint{transition:none}}
+</style>
+</head>
+<body>
+
+<!-- All content lives here once. The 3D room reads it: frames take their picture from each .proj img,
+     and every panel is a copy of one of these sections. -->
+<button class="chip" id="back">Enter the room</button>
+<main id="doc">
+  <section id="about" data-label="About">
+    <img class="portrait" src="img/imran-2.jpg" alt="Portrait of Muhammad Imran Suhaimi">
+    <h1>Muhammad Imran Suhaimi</h1>
+    <p class="lede">Full-stack Laravel Developer · IT Team Lead</p>
+    <p>Software developer in Kuala Lumpur with 4+ years of full-stack and back-end work in PHP, Laravel and Flutter, mostly in education technology.</p>
+    <p>As IT Team Lead at Ardent Educational Consultants I lead a team of two and look after the company's AWS and Cloudflare infrastructure. I also run Rantech Solutions, the studio behind this site.</p>
+    <ul class="facts">
+      <li>Now: IT Team Lead at Ardent</li>
+      <li>Based in Kuala Lumpur</li>
+      <li>PHP · Laravel · MySQL · AWS</li>
+    </ul>
+    <ul class="links">
+      <li><a href="https://rantech.com.my/cv/Muhammad-Imran-Suhaimi-CV.pdf">Download CV (PDF)</a></li>
+      <li><a href="https://www.linkedin.com/in/imrnsuhaimi/" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/imrnekko" rel="noopener">GitHub</a></li>
+      <li><a href="https://krackeddevs.com/profile/imrnsuhaimi" rel="noopener">Kracked Devs</a></li>
+    </ul>
+  </section>
+
+  <section id="work" data-label="Selected work">
+    <h2>Selected work</h2>
+
+    <article class="proj" data-label="01 · ContestHub">
+      <img src="img/contesthub-1.png" alt="ContestHub screenshot">
+      <p class="meta">01 · Ardent Educational Consultants · 2022 – present</p>
+      <h3>ContestHub</h3>
+      <p class="result">150,000+ student registrations as of 2026</p>
+      <dl>
+        <dt>Problem</dt><dd>National school contests needed one place for registration, payment and results.</dd>
+        <dt>My role</dt><dd>Lead developer. Maintained it as an intern, then led development and infrastructure as IT Team Lead.</dd>
+        <dt>Stack</dt><dd>PHP, Laravel, MySQL, AWS EC2, Cloudflare, RunCloud</dd>
+      </dl>
+    </article>
+
+    <article class="proj" data-label="02 · KnowHub">
+      <img src="img/knowhub-1.jpeg" alt="KnowHub screenshot">
+      <p class="meta">02 · Rantech Solutions · 2025</p>
+      <h3>KnowHub: online course marketplace</h3>
+      <dl>
+        <dt>Problem</dt><dd>Teachers subscribe to a plan, publish courses with video lessons, quizzes and assignments, and request payouts. Students enrol, pay and earn certificates.</dd>
+        <dt>My role</dt><dd>Sole developer. Designed and built the teacher, student and admin sides, including subscription billing, course payments and payouts.</dd>
+        <dt>Stack</dt><dd>PHP, Laravel, MySQL, Stripe (Laravel Cashier), Tailwind CSS, Alpine.js</dd>
+      </dl>
+    </article>
+
+    <article class="proj" data-label="03 · EMOS">
+      <img src="img/emos-1.png" alt="EMOS screenshot">
+      <p class="meta">03 · Freelance · 2025</p>
+      <h3>EMOS: E-Mathematics Olympiad System</h3>
+      <p class="result">Delivered and running as an olympiad organiser's registration platform</p>
+      <dl>
+        <dt>My role</dt><dd>Sole developer, from requirements to deployment.</dd>
+        <dt>Stack</dt><dd>PHP, Laravel, MySQL, DigitalOcean Droplets</dd>
+      </dl>
+    </article>
+
+    <article class="proj" data-label="04 · PandaEducation">
+      <img src="img/panda-1.png" alt="PandaEducation Contest System screenshot">
+      <p class="meta">04 · Freelance · 2024</p>
+      <h3>PandaEducation Contest System</h3>
+      <dl>
+        <dt>Problem</dt><dd>The client needed a contest system that follows their own process.</dd>
+        <dt>My role</dt><dd>Designed and built it around their operational requirements.</dd>
+        <dt>Stack</dt><dd>PHP, Laravel, MySQL, DigitalOcean Droplets</dd>
+      </dl>
+    </article>
+
+    <article class="proj" data-label="05 · Wilayahku">
+      <img src="img/wk-1.png" alt="Wilayahku News Portal screenshot">
+      <p class="meta">05 · YWP Media · 2023</p>
+      <h3>Wilayahku News Portal</h3>
+      <dl>
+        <dt>Problem</dt><dd>A Malaysian news outlet needed a portal its editors could publish to quickly.</dd>
+        <dt>My role</dt><dd>Built the site and its back-end content structure.</dd>
+        <dt>Stack</dt><dd>WordPress, Elementor, DigitalOcean Droplets</dd>
+      </dl>
+    </article>
+
+    <article class="proj" data-label="06 · ViRata">
+      <img src="img/virata-1.png" alt="ViRata app screenshot">
+      <p class="meta">06 · UiTM final-year project · 2022</p>
+      <h3>ViRata: shopping assistant for dyscalculia</h3>
+      <p class="result">Gold Award, VI-BiiDE 2022 (UiTM Pahang)</p>
+      <dl>
+        <dt>Problem</dt><dd>Tracks the notes and coins in a user's wallet and helps them pay.</dd>
+        <dt>My role</dt><dd>Designed and built the Android app.</dd>
+        <dt>Stack</dt><dd>Flutter, Dart</dd>
+      </dl>
+    </article>
+
+    <article class="proj" data-label="07 · Award Queue">
+      <img src="img/aq-1.png" alt="Award Queue app screenshot">
+      <p class="meta">07 · Android app</p>
+      <h3>Award Queue</h3>
+      <dl>
+        <dt>Problem</dt><dd>Manages the queue for calling up award recipients and shows each student's name on an LED backdrop screen.</dd>
+        <dt>My role</dt><dd>Designed and built the Android app.</dd>
+        <dt>Stack</dt><dd>Flutter</dd>
+      </dl>
+    </article>
+
+    <article class="proj" data-label="08 · AzimyCo">
+      <p class="meta">08 · Azimy &amp; Co · 2023</p>
+      <h3>AzimyCo Accounting System</h3>
+      <dl>
+        <dt>Problem</dt><dd>An accounting system built to an agreed SRS and SDD.</dd>
+        <dt>My role</dt><dd>Developer. Implemented it from those documents.</dd>
+        <dt>Stack</dt><dd>PHP, Laravel, MySQL, DigitalOcean Droplets</dd>
+      </dl>
+    </article>
+
+    <article class="proj" data-label="09 · RamAi">
+      <img src="img/ramai-1.jpg" alt="RamAi screenshot">
+      <p class="tag">Built with AI agents</p>
+      <p class="meta">09 · Rantech Solutions · 2026</p>
+      <h3>RamAi: AI UGC video generator for TikTok Shop</h3>
+      <p class="result">Live in beta at <a href="https://ramaistudio.com" rel="noopener">ramaistudio.com ↗</a></p>
+      <dl>
+        <dt>Problem</dt><dd>The seller enters product details. The AI writes a script, voices it and generates the video.</dd>
+        <dt>My role</dt><dd>Product owner. I designed it, directed AI coding agents that wrote the code, and deployed and run it in production.</dd>
+        <dt>Stack</dt><dd>AI coding agents, PHP, Laravel, MySQL, Google Gemini, ElevenLabs, Stripe (Laravel Cashier), Tailwind CSS</dd>
+      </dl>
+    </article>
+
+    <article class="proj" data-label="10 · UrusInvite">
+      <img src="img/urusinvite-1.jpg" alt="UrusInvite screenshot">
+      <p class="tag">Built with AI agents</p>
+      <p class="meta">10 · Rantech Solutions · 2026</p>
+      <h3>UrusInvite: digital wedding invitations</h3>
+      <p class="result">Live at <a href="https://urusinvite.my" rel="noopener">urusinvite.my ↗</a> with 12 themes</p>
+      <dl>
+        <dt>Problem</dt><dd>A shareable web invitation with RSVP, guest wishes, photo gallery, event programme and attendance statistics.</dd>
+        <dt>My role</dt><dd>Product owner. I designed the product and themes, directed AI coding agents, and deployed and run it.</dd>
+        <dt>Stack</dt><dd>AI coding agents, PHP, Laravel, MySQL, Stripe, Tailwind CSS, Three.js</dd>
+      </dl>
+    </article>
+  </section>
+
+  <section id="experience" data-label="Experience">
+    <h2>Experience</h2>
+    <ol class="time">
+      <li><b>IT Team Lead</b>Ardent Educational Consultants<br><span class="meta">Aug 2025 – present</span></li>
+      <li><b>IT Executive</b>Ardent Educational Consultants<br><span class="meta">Aug 2022 – Jul 2025</span></li>
+      <li><b>Web Developer (Intern)</b>Ardent Educational Consultants<br><span class="meta">Mar 2022 – Aug 2022</span></li>
+    </ol>
+  </section>
+
+  <section id="education" data-label="Education">
+    <h2>Education</h2>
+    <ol class="time">
+      <li><b>B.IT (Hons.) Information Systems Engineering</b>UiTM<br><span class="meta">2020 – 2022 · CGPA 3.44</span></li>
+      <li><b>Diploma in Computer Science</b>UiTM<br><span class="meta">2017 – 2020 · CGPA 3.66 · First Class</span></li>
+    </ol>
+  </section>
+
+  <section id="stack" data-label="Stack">
+    <h2>Stack</h2>
+    <ul class="stack">
+      <li>PHP</li><li>Laravel</li><li>MySQL</li><li>React</li><li>Flutter</li><li>WordPress</li>
+      <li>AWS EC2</li><li>DigitalOcean</li><li>Cloudflare</li><li>RunCloud</li><li>n8n</li><li>Google Apps Script</li>
+    </ul>
+  </section>
+
+  <section id="contact" data-label="Contact">
+    <h2>Contact</h2>
+    <h3>Hiring a Laravel developer?</h3>
+    <p>Email me, or take the CV with you.</p>
+    <ul class="links">
+      <li><a href="mailto:imrnsuhaimi@gmail.com">imrnsuhaimi@gmail.com</a></li>
+      <li><a href="https://rantech.com.my/cv/Muhammad-Imran-Suhaimi-CV.pdf">Download CV (PDF)</a></li>
+    </ul>
+    <footer>© 2026 Rantech Solutions (202603016334 (JM1038581-U)). All rights reserved. ·
+      <a href="https://rantech.com.my">Home</a> · <a href="https://rantech.com.my/blog">Journal</a> ·
+      <a href="https://rantech.com.my/privacy">Privacy</a> · <a href="https://rantech.com.my/terms">Terms</a></footer>
+  </section>
+</main>
+
+<canvas id="room" role="img" aria-label="3D studio room. Use the buttons to open each section."></canvas>
+
+<div id="hud">
+  <div id="who"><b>Muhammad Imran Suhaimi</b><span>Studio 04 · Kuala Lumpur</span></div>
+  <nav id="nav" aria-label="Sections">
+    <button class="chip" data-open="about">About</button>
+    <button class="chip" data-open="work">Work</button>
+    <button class="chip" data-open="experience">Experience</button>
+    <button class="chip" data-open="education">Education</button>
+    <button class="chip" data-open="stack">Stack</button>
+    <button class="chip" data-open="contact">Contact</button>
+    <a class="chip" href="https://rantech.com.my/cv/Muhammad-Imran-Suhaimi-CV.pdf">CV ↓</a>
+  </nav>
+  <div id="hint">Drag to look · WASD or arrows to walk · click what lights up</div>
+  <div id="bar" role="toolbar" aria-label="Room controls">
+    <button class="chip" data-go="0">Doorway</button>
+    <button class="chip" data-go="1">Gallery</button>
+    <button class="chip" data-go="2">Desk</button>
+    <button class="chip" data-go="3">Board</button>
+    <button class="chip" id="snd" aria-pressed="false">Sound</button>
+    <button class="chip" id="gfx">Graphics</button>
+    <button class="chip" id="txt">Text</button>
+  </div>
+  <div id="tip"></div>
+  <aside id="panel" role="dialog" aria-labelledby="ptitle">
+    <header><span id="ptitle" aria-live="polite"></span>
+      <button class="chip" id="prev" aria-label="Previous project">←</button>
+      <button class="chip" id="next" aria-label="Next project">→</button>
+      <button class="chip" id="close" aria-label="Close panel">✕</button></header>
+    <div id="body" tabindex="0"></div>
+  </aside>
+</div>
+<div id="load"><p>Unlocking studio 04</p></div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
+
+const $ = s => document.querySelector(s), root = document.documentElement;
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const canvas = $('#room');
+let renderer;
+try { renderer = new T.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' }); }
+catch { /* no WebGL: the text page stays as it is */ }
+if (renderer) start().catch(e => { console.error(e); root.classList.remove('room'); });   // anything goes wrong: fall back to the text page
+
+async function start() {
+  root.classList.add('room');
+  // canvas text needs the fonts; don't wait forever for them
+  await Promise.race([Promise.all([document.fonts.load('700 40px "Space Grotesk"'), document.fonts.load('600 40px "JetBrains Mono"')]), new Promise(r => setTimeout(r, 2500))]).catch(() => {});
+
+  renderer.outputColorSpace = T.SRGBColorSpace;
+  renderer.toneMapping = T.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  renderer.shadowMap.type = T.PCFSoftShadowMap;
+  RectAreaLightUniformsLib.init();
+  const scene = new T.Scene();
+  scene.background = new T.Color(0x05070a);
+  scene.fog = new T.FogExp2(0x0b0e12, 0.03);                      // a little haze in the air
+  scene.environment = new T.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;   // soft reflections on glass, metal and varnish
+  scene.environmentIntensity = 0.1;
+  const cam = new T.PerspectiveCamera(60, 1, 0.05, 40);
+  cam.rotation.order = 'YXZ';
+
+  // ---------- small builders ----------
+  const AMBER = '#ffb057', W = 2.6, D = 3.2, H = 2.8;   // room half-width, half-depth, height
+  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;   // fixed seed: the same room every visit
+  const mat = (color, o = {}) => new T.MeshStandardMaterial({ color, roughness: 0.85, ...o });
+  const metal = (color, roughness = 0.4) => mat(color, { metalness: 0.85, roughness });
+  const glow = (color, k = 2) => new T.MeshBasicMaterial({ color: new T.Color(color).multiplyScalar(k) });   // brighter than white, so it blooms
+  const M = m => typeof m === 'number' ? mat(m) : m;
+  function add(mesh, x, y, z, parent = scene, shadow = true) {
+    mesh.position.set(x, y, z); mesh.castShadow = mesh.receiveShadow = shadow; parent.add(mesh); return mesh;
+  }
+  const box = (w, h, d, m, x, y, z, parent) => add(new T.Mesh(new T.BoxGeometry(w, h, d), M(m)), x, y, z, parent);
+  const rbox = (w, h, d, m, x, y, z, parent, r = 0.012) => add(new T.Mesh(new RoundedBoxGeometry(w, h, d, 2, Math.min(r, Math.min(w, h, d) * 0.45)), M(m)), x, y, z, parent);
+  const cyl = (r1, r2, h, m, x, y, z, parent, seg = 18) => add(new T.Mesh(new T.CylinderGeometry(r1, r2, h, seg), M(m)), x, y, z, parent);
+  const ball = (r, m, x, y, z, parent) => add(new T.Mesh(new T.SphereGeometry(r, 16, 12), M(m)), x, y, z, parent);
+  const UP = new T.Vector3(0, 1, 0);
+  function rod(a, b, r, m, parent) {       // a round bar from point a to point b
+    const A = new T.Vector3(...a), B = new T.Vector3(...b), mesh = cyl(r, r, A.distanceTo(B), m, 0, 0, 0, parent, 10);
+    mesh.position.copy(A).lerp(B, 0.5); mesh.quaternion.setFromUnitVectors(UP, B.sub(A).normalize()); return mesh;
+  }
+  function cable(points, r, m) {
+    return add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(points.map(p => new T.Vector3(...p))), 28, r, 6), M(m)), 0, 0, 0);
+  }
+  function paint(w, h, draw) {           // canvas -> texture
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const g = c.getContext('2d'); draw(g, w, h);
+    const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t;
+  }
+  function speckle(g, w, h, n) {         // fine noise over what is drawn
+    const d = g.getImageData(0, 0, w, h), a = d.data;
+    for (let i = 0; i < a.length; i += 4) { const v = (rnd() - 0.5) * n; a[i] += v; a[i + 1] += v; a[i + 2] += v; }
+    g.putImageData(d, 0, 0);
+  }
+  // a drawn surface: the same drawing gives the colour and the relief
+  function surf(w, h, draw, { rep = [1, 1], turn = 0, bump = 1, ...o } = {}) {
+    const map = paint(w, h, draw), relief = new T.CanvasTexture(map.image);
+    for (const t of [map, relief]) { t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(...rep); t.center.set(0.5, 0.5); t.rotation = turn; }
+    return mat(0xffffff, { map, bumpMap: relief, bumpScale: bump, ...o });
+  }
+  const wood = (base, rows, o) => surf(1024, 1024, (g, w, h) => {
+    const rh = h / rows;
+    for (let r = 0; r < rows; r++) {
+      for (let x = -rnd() * 300; x < w;) {
+        const len = 260 + rnd() * 260, l = 0.78 + rnd() * 0.36;
+        g.fillStyle = `rgb(${base.map(c => Math.round(c * l)).join(',')})`; g.fillRect(x, r * rh, len, rh);
+        for (let i = 0; i < 26; i++) { g.fillStyle = `rgba(${rnd() < 0.5 ? '0,0,0' : '255,220,170'},${0.03 + rnd() * 0.05})`; g.fillRect(x, r * rh + rnd() * rh, len, 1 + rnd() * 2); }
+        g.fillStyle = 'rgba(0,0,0,.5)'; g.fillRect(x, r * rh, 2, rh); x += len;
+      }
+      g.fillStyle = 'rgba(0,0,0,.55)'; g.fillRect(0, r * rh, w, 2);
+    }
+    speckle(g, w, h, 10);
+  }, o);
+  const flat = (colour, noise, o) => surf(256, 256, (g, w, h) => { g.fillStyle = colour; g.fillRect(0, 0, w, h); speckle(g, w, h, noise); }, o);
+  function card(lines, o = {}) {         // text card: [[text, sizePx, colour, font], ...]
+    const { w = 512, h = 320, bg = '#efe9da', pad = 28 } = o;
+    return paint(w, h, g => {
+      g.fillStyle = bg; g.fillRect(0, 0, w, h);
+      let y = pad;
+      for (const [text, size = 26, colour = '#1b1b1b', font = 'JetBrains Mono'] of lines) {
+        g.font = `600 ${size}px "${font}", monospace`; g.fillStyle = colour; g.textBaseline = 'top';
+        let line = '';
+        for (const word of String(text).split(' ')) {      // word wrap
+          if (g.measureText(line + word).width > w - pad * 2 && line) { g.fillText(line, pad, y); y += size * 1.25; line = ''; }
+          line += word + ' ';
+        }
+        g.fillText(line, pad, y); y += size * 1.5;
+      }
+    });
+  }
+  // a flat picture facing +z; lit by its own image a little so it reads in the dark
+  function picture(w, h, tex, light = 0.4) {
+    return new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: 0xffffff, emissiveIntensity: light, roughness: 0.3 }));
+  }
+  function framed(w, h, tex, light, frame = metal(0x16181a, 0.5), border = 0) {     // picture in a frame, facing +z
+    const g = new T.Group(), fw = w + border * 2, fh = h + border * 2;
+    rbox(fw + 0.05, fh + 0.05, 0.035, frame, 0, 0, 0, g, 0.006);
+    if (border) add(new T.Mesh(new T.PlaneGeometry(fw, fh), mat(0xe9e3d2)), 0, 0, 0.0185, g, false);
+    const p = picture(w, h, tex, light); p.position.z = 0.0195; g.add(p);
+    return g;
+  }
+
+  // ---------- materials ----------
+  const plaster = surf(512, 512, (g, w, h) => {
+    g.fillStyle = '#b9b6a7'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 60; i++) {         // uneven paint and old stains
+      const x = rnd() * w, y = rnd() * h, r = 30 + rnd() * 120, c = g.createRadialGradient(x, y, 0, x, y, r);
+      c.addColorStop(0, `rgba(${rnd() < 0.6 ? '60,55,45' : '255,250,235'},.07)`); c.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = c; g.fillRect(x - r, y - r, r * 2, r * 2);
+    }
+    speckle(g, w, h, 16);
+  }, { rep: [2, 1], roughness: 0.95, bump: 1.5 });
+  const floorMat = wood([128, 86, 52], 10, { rep: [2, 2.4], turn: Math.PI / 2, roughness: 0.42 });
+  const oak = surf(512, 512, (g, w, h) => {        // pale laminate with a fine grain running one way
+    g.fillStyle = '#c8ad86'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 500; i++) { g.fillStyle = `rgba(${rnd() < 0.5 ? '90,60,30' : '255,235,200'},${0.03 + rnd() * 0.05})`; g.fillRect(0, rnd() * h, w, 1 + rnd() * 2); }
+    speckle(g, w, h, 8);
+  }, { roughness: 0.38, turn: Math.PI / 2, bump: 0.4 });
+  const walnut = wood([78, 50, 32], 5, { roughness: 0.45 });
+  const ceilMat = surf(512, 512, (g, w, h) => {
+    g.fillStyle = '#8d8a7e'; g.fillRect(0, 0, w, h); speckle(g, w, h, 22);
+    g.fillStyle = 'rgba(0,0,0,.45)'; g.fillRect(0, 0, w, 3); g.fillRect(0, 0, 3, h);
+  }, { rep: [4, 5] });
+  const sage = flat('#55635a', 14, { roughness: 0.7, rep: [3, 1] });
+  const cork = surf(256, 256, (g, w, h) => {
+    g.fillStyle = '#8f6539'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 1400; i++) { g.fillStyle = `rgba(${rnd() < 0.5 ? '40,22,8' : '220,170,110'},.35)`; g.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 3, 1 + rnd() * 3); }
+  }, { rep: [3, 2], roughness: 1, bump: 2 });
+  const cloth = colour => surf(128, 128, (g, w, h) => {
+    g.fillStyle = colour; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < w; i += 4) { g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(i, 0, 1, h); g.fillRect(0, i, w, 1); }
+    speckle(g, w, h, 26);
+  }, { rep: [6, 6], roughness: 1, bump: 2 });
+  const steel = metal(0x8a8f92, 0.35), dark = metal(0x15181a, 0.5), brass = metal(0xb08d4a, 0.3), white = mat(0xe6e2d6, { roughness: 0.5 });
+  const trim = mat(0x1d2224, { roughness: 0.6 });
+
+  // ---------- shell ----------
+  box(W * 2, 0.1, D * 2, floorMat, 0, -0.05, 0);
+  box(W * 2, 0.1, D * 2, ceilMat, 0, H + 0.05, 0);
+  box(W * 2, H, 0.1, plaster, 0, H / 2, -D - 0.05);                    // back
+  box(W * 2, H, 0.1, plaster, 0, H / 2, D + 0.05);                     // front (door wall)
+  box(0.1, H, D * 2, plaster, -W - 0.05, H / 2, 0);                    // left
+  // right wall with a window hole: z -2.3..0.3, y 1.0..2.3
+  box(0.1, 1.0, D * 2, plaster, W + 0.05, 0.5, 0);
+  box(0.1, H - 2.3, D * 2, plaster, W + 0.05, (H + 2.3) / 2, 0);
+  box(0.1, 1.3, D - 2.3, plaster, W + 0.05, 1.65, (-D - 2.3) / 2);
+  box(0.1, 1.3, D - 0.3, plaster, W + 0.05, 1.65, (D + 0.3) / 2);
+  // painted panelling up to a rail, and a skirting board
+  for (const [w, d, x, z] of [[W * 2, 0.02, 0, -D + 0.01], [0.02, D * 2, -W + 0.01, 0], [0.02, D * 2, W - 0.01, 0], [2.0, 0.02, -1.6, D - 0.01], [2.0, 0.02, 1.6, D - 0.01]]) {
+    box(w, 0.95, d, sage, x, 0.475, z);
+    box(w + (d < 1 ? 0 : 0.02), 0.04, d + (d < 1 ? 0.02 : 0), trim, x, 0.97, z);
+    box(w + (d < 1 ? 0 : 0.012), 0.1, d + (d < 1 ? 0.012 : 0), trim, x, 0.05, z);
+  }
+  // ceiling: beams, conduit with clamps, a dead strip light and a vent
+  for (const z of [-1.3, 1.5]) box(W * 2, 0.14, 0.12, mat(0x6f6c62), 0, H - 0.07, z);
+  for (const [x, c] of [[-1.9, 0x7a2b22], [-1.74, 0x2a3033], [1.9, 0x2a3033]]) {
+    rod([x, H - 0.2, -D], [x, H - 0.2, D], 0.035, metal(c, 0.5));
+    for (let z = -2.6; z < D; z += 1.3) { box(0.1, 0.03, 0.03, steel, x, H - 0.165, z); box(0.012, 0.16, 0.012, steel, x, H - 0.08, z); }
+  }
+  rbox(1.2, 0.05, 0.16, white, -0.4, H - 0.025, 0.4); rod([-0.95, H - 0.06, 0.4], [0.15, H - 0.06, 0.4], 0.016, mat(0x6d6f68, { roughness: 0.3 }));
+  const vent = add(new T.Mesh(new T.PlaneGeometry(0.5, 0.5), mat(0xffffff, { map: paint(128, 128, (g, w, h) => { g.fillStyle = '#9a978b'; g.fillRect(0, 0, w, h); g.fillStyle = '#1b1d1e'; for (let i = 10; i < h - 8; i += 10) g.fillRect(8, i, w - 16, 5); }) })), 0.9, H - 0.002, 2.0, scene, false);
+  vent.rotation.x = Math.PI / 2;
+  // door behind the start point, switch and room plate beside it
+  const door = wood([96, 66, 44], 1, { turn: Math.PI / 2, roughness: 0.5 });
+  box(1.0, 2.1, 0.05, door, 0, 1.05, D - 0.025);
+  for (const y of [0.55, 1.5]) box(0.7, y < 1 ? 0.7 : 0.9, 0.012, door, 0, y, D - 0.055);
+  box(0.08, 2.16, 0.08, trim, -0.54, 1.08, D - 0.04); box(0.08, 2.16, 0.08, trim, 0.54, 1.08, D - 0.04); box(1.16, 0.08, 0.08, trim, 0, 2.14, D - 0.04);
+  rod([0.38, 1.02, D - 0.05], [0.38, 1.02, D - 0.11], 0.012, brass); rod([0.38, 1.02, D - 0.11], [0.26, 1.02, D - 0.11], 0.01, brass);
+  rbox(0.08, 0.12, 0.012, white, 0.75, 1.25, D - 0.006); box(0.02, 0.035, 0.008, mat(0xcfcabd), 0.75, 1.25, D - 0.014);
+  const plate = picture(0.3, 0.12, card([['KL–04', 60, AMBER]], { w: 256, h: 100, bg: '#101315', pad: 22 }), 0.9);
+  plate.rotation.y = Math.PI; plate.position.set(-0.85, 1.6, D - 0.002); scene.add(plate);
+  for (const [x, y, z, ry] of [[-W + 0.026, 0.3, 0.3, 1], [W - 0.026, 0.3, -1.3, -1]]) {     // wall sockets
+    const s = new T.Group(); s.position.set(x, y, z); s.rotation.y = ry * Math.PI / 2; scene.add(s);
+    rbox(0.085, 0.085, 0.012, white, 0, 0, 0, s, 0.008); box(0.008, 0.02, 0.004, 0x1b1b1b, -0.014, 0, 0.007, s); box(0.008, 0.02, 0.004, 0x1b1b1b, 0.014, 0, 0.007, s);
+  }
+  // woven rug with a border
+  const rugMat = surf(256, 384, (g, w, h) => {
+    g.fillStyle = '#6a2a24'; g.fillRect(0, 0, w, h);
+    g.strokeStyle = '#c9a36a'; g.lineWidth = 3; g.strokeRect(14, 14, w - 28, h - 28); g.strokeStyle = '#2b1614'; g.lineWidth = 6; g.strokeRect(26, 26, w - 52, h - 52);
+    for (let y = 60; y < h - 50; y += 44) for (let x = 56; x < w - 40; x += 48) { g.fillStyle = (x + y) % 3 ? '#c9a36a' : '#27474e'; g.beginPath(); g.moveTo(x, y - 9); g.lineTo(x + 9, y); g.lineTo(x, y + 9); g.lineTo(x - 9, y); g.fill(); }
+    for (let i = 0; i < w; i += 3) { g.fillStyle = 'rgba(0,0,0,.16)'; g.fillRect(i, 0, 1, h); }
+    speckle(g, w, h, 28);
+  }, { roughness: 1, bump: 2.5 });
+  rbox(2.2, 0.014, 3.1, [trim, trim, rugMat, trim, trim, trim], -0.25, 0.007, -0.4, scene, 0.004);
+
+  // ---------- back wall: sign + project gallery ----------
+  const signTex = paint(1024, 200, (g, w, h) => {
+    g.fillStyle = '#080605'; g.fillRect(0, 0, w, h);
+    g.font = '700 108px "Space Grotesk", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.shadowColor = '#ff6a1a'; g.shadowBlur = 34; g.fillStyle = '#ffb46a';
+    g.fillText('R A N T E C H', w / 2, h / 2 + 6); g.fillText('R A N T E C H', w / 2, h / 2 + 6);
+  });
+  rbox(2.72, 0.58, 0.1, dark, 0, 2.38, -D + 0.05, scene, 0.02);
+  const sign = add(new T.Mesh(new T.PlaneGeometry(2.6, 0.5), new T.MeshBasicMaterial({ map: signTex })), 0, 2.38, -D + 0.102, scene, false);
+  for (const x of [-1.1, 1.1]) rod([x, 2.67, -D + 0.05], [x, H, -D + 0.05], 0.012, dark);
+  cable([[1.36, 2.3, -D + 0.05], [1.6, 2.05, -D + 0.04], [1.85, 2.3, -D + 0.04], [1.9, H - 0.2, -D + 0.06]], 0.008, 0x101214);
+  cable([[-1.36, 2.42, -D + 0.05], [-1.6, 2.3, -D + 0.05], [-1.74, 2.5, -D + 0.05], [-1.74, H - 0.2, -D + 0.08]], 0.008, 0x101214);
+
+  const items = [], hits = [];     // things you can click, and their meshes
+  function register(obj, el, view, label = el.dataset.label) {
+    const item = { obj, el, view, label, edge: new T.Box3Helper(new T.Box3().setFromObject(obj).expandByScalar(0.015), 0xffb057) };
+    item.edge.visible = false; scene.add(item.edge);
+    obj.traverse(m => { if (m.isMesh) { m.userData.item = item; hits.push(m); } });
+    items.push(item); return item;
+  }
+
+  const projEls = [...document.querySelectorAll('.proj')], loader = new T.TextureLoader();
+  const FW = 0.74, FH = FW * 9 / 16;
+  const projects = projEls.map((el, i) => {
+    const img = el.querySelector('img'), title = el.querySelector('h3').textContent;
+    let tex;
+    if (img) tex = loader.load(img.src, t => {          // crop to the frame, keeping the top of the shot
+      const r = (t.image.width / t.image.height) / (FW / FH);
+      if (r > 1) { t.repeat.x = 1 / r; t.offset.x = (1 - 1 / r) / 2; } else { t.repeat.y = r; t.offset.y = 1 - r; }
+    });
+    else tex = card([[title, 44, '#e9e4d8', 'Space Grotesk'], ['no screenshot', 22, '#9aa39f']], { w: 640, h: 360, bg: '#182024', pad: 44 });
+    if (img) { tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = 8; }
+    const f = framed(FW, FH, tex, 0.42), col = i % 5, row = i < 5 ? 0 : 1;
+    f.position.set((col - 2) * 0.9, 1.72 - row * 0.56, -D + 0.03); scene.add(f);
+    return register(f, el, { pos: [(col - 2) * 0.7, 1.45, -1.2], at: [(col - 2) * 0.9 + 0.4, 1.6 - row * 0.3, -D] });   // look a little right of the frame: the panel covers the right side
+  });
+
+  // sideboard under the gallery
+  const SB = -D + 0.25;
+  rbox(3.2, 0.42, 0.45, walnut, -0.5, 0.35, SB, scene, 0.015);
+  rbox(3.24, 0.03, 0.48, walnut, -0.5, 0.575, SB, scene, 0.008);
+  for (let i = 0; i < 4; i++) { rbox(0.76, 0.36, 0.02, walnut, -1.7 + i * 0.8, 0.35, SB + 0.228, scene, 0.006); ball(0.012, brass, -1.7 + i * 0.8 + (i % 2 ? -0.3 : 0.3), 0.36, SB + 0.245); }
+  for (const x of [-2.0, 1.0]) for (const z of [SB - 0.16, SB + 0.16]) cyl(0.022, 0.014, 0.14, brass, x, 0.07, z);
+  // table lamp
+  cyl(0.045, 0.07, 0.12, mat(0x2f5d62, { roughness: 0.25 }), -1.78, 0.65, SB); cyl(0.008, 0.008, 0.06, brass, -1.78, 0.73, SB);
+  const shade = add(new T.Mesh(new T.CylinderGeometry(0.08, 0.12, 0.15, 28, 1, true), mat(0xf4dcae, { emissive: 0xffa550, emissiveIntensity: 1.1, side: T.DoubleSide })), -1.78, 0.8, SB, scene, false);
+  // books lying flat, a small speaker, the studio logo leaning on the wall, a vase
+  [[0x27474e, 0.3], [0xb3541e, 0.27], [0xd8c27a, 0.24]].forEach(([c, w], i) => rbox(w, 0.035, 0.2, mat(c, { roughness: 0.6 }), -1.15 + i * 0.012, 0.608 + i * 0.036, SB + 0.02, scene, 0.004).rotation.y = 0.1 - i * 0.14);
+  rbox(0.2, 0.26, 0.16, mat(0x1a1c1d, { roughness: 0.6 }), 0.55, 0.72, SB - 0.04, scene, 0.02);
+  for (const [y, r] of [[0.67, 0.06], [0.79, 0.03]]) { const c = cyl(r, r, 0.01, dark, 0.55, y, SB + 0.043); c.rotation.x = Math.PI / 2; }
+  const logo = framed(0.26, 0.26, loader.load('img/logo-rantech-3.png', t => { t.colorSpace = T.SRGBColorSpace; }), 0.25, walnut, 0.03);
+  logo.position.set(-0.35, 0.776, SB - 0.155); logo.rotation.x = -0.16; scene.add(logo);
+  cyl(0.035, 0.06, 0.24, mat(0xd9d2c0, { roughness: 0.3 }), 0.1, 0.71, SB - 0.02);
+  for (let i = 0; i < 7; i++) rod([0.1, 0.8, SB - 0.02], [0.1 + (rnd() - 0.5) * 0.3, 1.05 + rnd() * 0.2, SB - 0.02 + (rnd() - 0.5) * 0.12], 0.003, mat(0x8a6a3a));
+  // floor plant in the corner by the desk
+  const PX = 1.42, PZ = -D + 0.3;
+  cyl(0.15, 0.11, 0.26, mat(0xa85a3a, { roughness: 0.9 }), PX, 0.13, PZ); cyl(0.14, 0.14, 0.01, 0x2a1d14, PX, 0.258, PZ);
+  const leafMat = mat(0x2f6b3a, { roughness: 0.6 });
+  for (let i = 0; i < 11; i++) {
+    const a = i * 2.4, len = 0.25 + rnd() * 0.3, lean = 0.25 + rnd() * 0.5, top = [PX + Math.sin(a) * len * lean, 0.3 + len * 1.3, Math.max(PZ + Math.cos(a) * len * lean, -D + 0.2)];
+    rod([PX, 0.25, PZ], top, 0.006, mat(0x3d6b35));
+    const leaf = ball(0.11 + rnd() * 0.05, leafMat, ...top); leaf.scale.set(1, 0.06, 0.7); leaf.rotation.set(rnd() - 0.5, a, 0.5 + rnd() * 0.5);
+  }
+
+  // ---------- right wall: window on the city, desk ----------
+  const DZ = -1.0;
+  // the city is drawn on two curved screens outside, so near roofs slide against far towers as you walk
+  const farCity = paint(2048, 1024, (g, w, h) => {
+    const sky = g.createLinearGradient(0, 0, 0, h);
+    sky.addColorStop(0, '#04060d'); sky.addColorStop(0.35, '#111733'); sky.addColorStop(0.6, '#4a2f4c'); sky.addColorStop(0.72, '#7a4a44'); sky.addColorStop(1, '#1c1622');
+    g.fillStyle = sky; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 260; i++) { g.fillStyle = `rgba(255,255,255,${rnd() * 0.5})`; g.fillRect(rnd() * w, rnd() * h * 0.4, 2, 2); }
+    for (let i = 0; i < 16; i++) {       // low cloud catching the city glow
+      const x = rnd() * w, y = 330 + rnd() * 230, r = 120 + rnd() * 200, c = g.createRadialGradient(x, y, 0, x, y, r);
+      c.addColorStop(0, 'rgba(150,95,110,.2)'); c.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = c; g.fillRect(x - r, y - r * 0.4, r * 2, r * 0.8);
+    }
+    function tower(x, bw, bh, lit, body = '#0c1122') {
+      g.fillStyle = body; g.fillRect(x, h - bh, bw, bh);
+      for (let yy = h - bh + 10; yy < h - 8; yy += 15) for (let xx = x + 6; xx < x + bw - 8; xx += 12)
+        if (rnd() < lit) { g.fillStyle = rnd() < 0.75 ? '#ffd58a' : rnd() < 0.5 ? '#9fd0ff' : '#fff3d6'; g.globalAlpha = 0.5 + rnd() * 0.5; g.fillRect(xx, yy, 6, 8); g.globalAlpha = 1; }
+    }
+    for (let x = 0; x < w; x += 40 + rnd() * 60) tower(x, 50 + rnd() * 90, 330 + rnd() * 170, 0.22, '#161a33');   // far, hazy
+    for (let x = 0; x < w; x += 50 + rnd() * 70) tower(x, 60 + rnd() * 80, 250 + rnd() * 190, 0.4);
+    for (const x of [960, 1066]) {       // a pair of tall towers with spires, joined by a bridge
+      tower(x, 70, 620, 0.7); g.fillStyle = '#0c1122';
+      g.beginPath(); g.moveTo(x + 8, h - 620); g.lineTo(x + 35, h - 700); g.lineTo(x + 62, h - 620); g.fill(); g.fillRect(x + 33, h - 760, 4, 62);
+      g.fillStyle = '#ffe9b8'; g.fillRect(x + 33, h - 700, 4, 4);
+    }
+    g.fillStyle = '#0c1122'; g.fillRect(1030, h - 420, 36, 10);
+    g.fillRect(1400, h - 560, 12, 560); g.beginPath(); g.ellipse(1406, h - 560, 34, 18, 0, 0, 7); g.fill(); g.fillRect(1404, h - 650, 4, 90);     // needle tower
+    g.fillStyle = '#ff5a4a'; g.fillRect(1403, h - 654, 6, 6);
+    const haze = g.createLinearGradient(0, h * 0.55, 0, h); haze.addColorStop(0, 'rgba(120,80,100,0)'); haze.addColorStop(1, 'rgba(120,80,100,.4)');
+    g.fillStyle = haze; g.fillRect(0, 0, w, h);
+  });
+  const nearCity = paint(1024, 512, (g, w, h) => {
+    for (let x = -20; x < w; x += 90 + rnd() * 120) {
+      const bw = 110 + rnd() * 130, bh = 190 + rnd() * 110;
+      g.fillStyle = '#05070c'; g.fillRect(x, h - bh, bw, bh);
+      g.fillRect(x + bw * 0.2, h - bh - 22, 34, 22); g.fillRect(x + bw * 0.7, h - bh - 46, 3, 46);     // water tank, aerial
+      for (let yy = h - bh + 16; yy < h - 10; yy += 26) for (let xx = x + 12; xx < x + bw - 16; xx += 22)
+        if (rnd() < 0.2) { g.fillStyle = rnd() < 0.7 ? '#ffc978' : '#8fc4ff'; g.fillRect(xx, yy, 11, 14); }
+    }
+  });
+  const outside = (tex, r, h, y, clear) => add(new T.Mesh(new T.CylinderGeometry(r, r, h, 48, 1, true, 0, Math.PI), new T.MeshBasicMaterial({ map: tex, side: T.BackSide, fog: false, transparent: clear })), W + 0.15, y, DZ, scene, false);
+  outside(farCity, 4.2, 8, 2, false); outside(nearCity, 2.3, 4, 0.5, true).renderOrder = -1;     // always drawn before the glass and rain in front of it
+  // frame, sill, glass with rain on it
+  const WX = W + 0.05;
+  for (const y of [1.0, 2.3]) box(0.12, 0.05, 2.62, dark, WX, y, DZ);
+  for (const z of [-2.3, DZ, 0.3]) box(0.12, 1.3, 0.05, dark, WX, 1.65, z);
+  rbox(0.2, 0.04, 2.74, white, W - 0.06, 0.985, DZ, scene, 0.01);
+  const glass = add(new T.Mesh(new T.PlaneGeometry(2.6, 1.3), new T.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.1, roughness: 0.03, envMap: scene.environment, envMapIntensity: 1.5, depthWrite: false })), WX + 0.02, 1.65, DZ, scene, false);
+  glass.rotation.y = -Math.PI / 2;
+  const rainTex = paint(512, 512, (g, w, h) => {
+    for (let i = 0; i < 170; i++) {
+      const x = rnd() * w, y = rnd() * h, r = 1.5 + rnd() * 4, c = g.createRadialGradient(x - r * 0.3, y - r * 0.3, 0, x, y, r);
+      c.addColorStop(0, 'rgba(255,255,255,.9)'); c.addColorStop(0.5, 'rgba(200,220,255,.25)'); c.addColorStop(1, 'rgba(200,220,255,0)');
+      g.fillStyle = c; g.fillRect(x - r, y - r, r * 2, r * 2);
+      if (rnd() < 0.18) { g.fillStyle = 'rgba(200,220,255,.13)'; g.fillRect(x - 0.7, y - 40 - rnd() * 60, 1.4, 40 + rnd() * 60); }
+    }
+  });
+  rainTex.wrapS = rainTex.wrapT = T.RepeatWrapping; rainTex.repeat.set(2, 1);
+  const rain = add(new T.Mesh(new T.PlaneGeometry(2.6, 1.3), new T.MeshBasicMaterial({ map: rainTex, transparent: true, opacity: 0.55, depthWrite: false, fog: false })), WX + 0.01, 1.65, DZ, scene, false);
+  rain.rotation.y = -Math.PI / 2;
+  // blinds, half drawn
+  box(0.05, 0.04, 2.6, white, W - 0.03, 2.28, DZ);
+  for (let i = 0; i < 14; i++) rbox(0.055, 0.004, 2.56, white, W - 0.035, 2.24 - i * 0.045, DZ, scene, 0.002).rotation.z = 0.6;
+  for (const z of [DZ - 0.9, DZ + 0.9]) rod([W - 0.035, 2.27, z], [W - 0.035, 1.6, z], 0.0025, white);
+  rod([W - 0.02, 2.27, 0.22], [W - 0.02, 1.25, 0.22], 0.003, white);
+  // air conditioner
+  rbox(0.22, 0.3, 0.9, white, W - 0.11, 2.42, 1.6, scene, 0.03); box(0.02, 0.03, 0.8, 0x26292b, W - 0.225, 2.31, 1.6); box(0.004, 0.008, 0.02, glow(0x39ff7a, 3), W - 0.222, 2.36, 1.98);
+  rod([W - 0.05, 2.3, 2.05], [W - 0.05, 2.3, 2.4], 0.02, white); rod([W - 0.05, 2.3, 2.4], [W - 0.05, 0, 2.4], 0.02, white);
+
+  // desk on a steel frame, with a drawer unit
+  rbox(0.85, 0.05, 3.4, oak, W - 0.43, 0.75, DZ, scene, 0.01);
+  for (const z of [DZ - 1.62, DZ + 1.62]) { for (const x of [W - 0.8, W - 0.06]) box(0.04, 0.725, 0.04, dark, x, 0.3625, z); box(0.74, 0.04, 0.04, dark, W - 0.43, 0.7, z); }
+  box(0.04, 0.04, 3.24, dark, W - 0.06, 0.7, DZ);
+  rbox(0.55, 0.6, 0.45, white, W - 0.4, 0.3, DZ + 1.3, scene, 0.012);
+  for (let i = 0; i < 3; i++) { rbox(0.012, 0.17, 0.41, mat(0xd8d3c6, { roughness: 0.5 }), W - 0.68, 0.11 + i * 0.19, DZ + 1.3, scene, 0.004); box(0.014, 0.012, 0.12, steel, W - 0.69, 0.17 + i * 0.19, DZ + 1.3); }
+  const bin = add(new T.Mesh(new T.CylinderGeometry(0.14, 0.11, 0.3, 20, 1, true), mat(0x2a2d2f, { side: T.DoubleSide, metalness: 0.6, roughness: 0.5 })), W - 0.4, 0.15, DZ - 1.2);
+  cable([[W - 0.3, 0.76, DZ - 0.6], [W - 0.1, 0.5, DZ - 0.5], [W - 0.03, 0.3, DZ - 0.3]], 0.006, 0x101214);
+  // office chair
+  const chair = new T.Group(); scene.add(chair); chair.position.set(1.2, 0, DZ + 0.1); chair.rotation.y = 0.5;
+  const seatMat = cloth('#2c3a30');
+  for (let i = 0; i < 5; i++) { const a = i * Math.PI * 0.4; rod([0, 0.07, 0], [Math.sin(a) * 0.3, 0.05, Math.cos(a) * 0.3], 0.016, dark, chair); ball(0.028, 0x0c0d0e, Math.sin(a) * 0.3, 0.028, Math.cos(a) * 0.3, chair); }
+  cyl(0.025, 0.03, 0.36, steel, 0, 0.26, 0, chair);
+  rbox(0.48, 0.08, 0.46, seatMat, 0, 0.48, 0, chair, 0.035); rbox(0.07, 0.56, 0.44, seatMat, -0.25, 0.88, 0, chair, 0.03).rotation.z = 0.1;
+  rod([-0.2, 0.46, 0], [-0.26, 0.62, 0], 0.016, dark, chair);
+  for (const z of [-0.21, 0.21]) { rod([0, 0.5, z], [0, 0.68, z], 0.012, dark, chair); rbox(0.26, 0.03, 0.05, 0x151718, 0, 0.69, z, chair, 0.012); }
+
+  // laptop -> About
+  const laptop = new T.Group(); scene.add(laptop); laptop.position.set(W - 0.42, 0.775, DZ + 0.15); laptop.rotation.y = -Math.PI / 2 + 0.12;
+  const alu = metal(0xb9bcbe, 0.35);
+  rbox(0.44, 0.016, 0.3, alu, 0, 0.008, 0.12, laptop, 0.006);
+  const keysTex = paint(440, 300, (g, w, h) => {
+    g.fillStyle = '#b4b7b9'; g.fillRect(0, 0, w, h); g.fillStyle = '#1a1c1e';
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 14; c++) g.fillRect(16 + c * 29.4, 16 + r * 29, 25, 24);
+    g.fillRect(16 + 4 * 29.4, 16 + 5 * 29, 5 * 29.4 - 4, 24); g.fillStyle = '#a2a5a7'; g.fillRect(150, 208, 140, 80);
+  });
+  const keyTop = add(new T.Mesh(new T.PlaneGeometry(0.42, 0.28), mat(0xffffff, { map: keysTex, roughness: 0.5, metalness: 0.3 })), 0, 0.0165, 0.12, laptop, false); keyTop.rotation.x = -Math.PI / 2;
+  const lid = new T.Group(); laptop.add(lid); lid.position.set(0, 0.016, -0.03); lid.rotation.x = -0.28;
+  rbox(0.44, 0.3, 0.012, alu, 0, 0.15, 0, lid, 0.005); box(0.425, 0.285, 0.002, 0x08090a, 0, 0.15, 0.0065, lid);
+  const screen = picture(0.4, 0.26, card([['$ whoami', 26, AMBER], ['Muhammad Imran Suhaimi', 34, '#e9e4d8', 'Space Grotesk'], ['Full-stack Laravel Developer', 22, '#9fd0ff'], ['IT Team Lead · Kuala Lumpur', 22, '#9fd0ff'], ['$ open about_', 26, AMBER]], { w: 640, h: 416, bg: '#0c1418', pad: 36 }), 1.1);
+  screen.position.set(0, 0.15, 0.008); lid.add(screen);
+  register(laptop, $('#about'), { pos: [1.0, 1.25, DZ + 0.15], at: [W - 0.4, 0.92, DZ + 0.15] });
+
+  // second screen with code on it, keyboard and mouse
+  const mon = new T.Group(); scene.add(mon); mon.position.set(W - 0.22, 0.775, DZ - 0.62); mon.rotation.y = -Math.PI / 2 - 0.1;
+  rbox(0.22, 0.012, 0.16, dark, 0, 0.006, 0, mon, 0.005); rod([0, 0.01, -0.02], [0, 0.28, -0.02], 0.014, dark, mon);
+  rbox(0.62, 0.37, 0.025, dark, 0, 0.36, 0, mon, 0.008);
+  const code = paint(960, 560, (g, w, h) => {
+    g.fillStyle = '#0d1117'; g.fillRect(0, 0, w, h); g.fillStyle = '#161b22'; g.fillRect(0, 0, w, 40); g.fillRect(0, 40, 170, h);
+    g.font = '600 18px "JetBrains Mono", monospace'; g.textBaseline = 'top'; g.fillStyle = '#9aa39f'; g.fillText('RegistrationController.php', 190, 11);
+    ['app', ' Http', '  Controllers', ' Models', ' Services', 'database', 'resources', 'routes', 'tests'].forEach((s, i) => g.fillText(s, 14, 56 + i * 26));
+    const src = [['#ff7b72', '<?php'], [], ['#ff7b72', 'namespace', '#e6edf3', ' App\\Http\\Controllers;'], [], ['#ff7b72', 'class', '#ffa657', ' RegistrationController', '#ff7b72', ' extends', '#ffa657', ' Controller'], ['#e6edf3', '{'],
+      ['#ff7b72', '    public function', '#d2a8ff', ' store', '#e6edf3', '(RegisterRequest $request)'], ['#e6edf3', '    {'],
+      ['#e6edf3', '        $entry = Contest::', '#d2a8ff', 'findOrFail', '#e6edf3', '($request->contest)'], ['#e6edf3', '            ->', '#d2a8ff', 'registrations', '#e6edf3', '()'],
+      ['#e6edf3', '            ->', '#d2a8ff', 'create', '#e6edf3', '($request->', '#d2a8ff', 'validated', '#e6edf3', '());'], [],
+      ['#ff7b72', '        return', '#d2a8ff', ' redirect', '#e6edf3', '()->', '#d2a8ff', 'route', '#e6edf3', '(', '#a5d6ff', "'payment.show'", '#e6edf3', ', $entry);'], ['#e6edf3', '    }'], ['#e6edf3', '}']];
+    src.forEach((line, i) => {
+      let x = 232; g.fillStyle = '#4b5560'; g.fillText(String(i + 1).padStart(2), 186, 60 + i * 28);
+      for (let k = 0; k < line.length; k += 2) { g.fillStyle = line[k]; g.fillText(line[k + 1], x, 60 + i * 28); x += g.measureText(line[k + 1]).width; }
+    });
+    g.fillStyle = '#1f6feb'; g.fillRect(0, h - 26, w, 26);
+  });
+  const monScreen = picture(0.6, 0.35, code, 0.9); monScreen.position.set(0, 0.36, 0.0135); mon.add(monScreen);
+  const kb = rbox(0.13, 0.016, 0.4, mat(0x1d1f21, { roughness: 0.6 }), W - 0.58, 0.783, DZ - 0.62, scene, 0.006);
+  const kbTop = add(new T.Mesh(new T.PlaneGeometry(0.38, 0.115), mat(0xffffff, { map: paint(380, 115, (g, w, h) => { g.fillStyle = '#1d1f21'; g.fillRect(0, 0, w, h); g.fillStyle = '#34383b'; for (let r = 0; r < 4; r++) for (let c = 0; c < 14; c++) g.fillRect(8 + c * 26.2, 8 + r * 26, 22, 21); }), roughness: 0.6 })), W - 0.58, 0.7915, DZ - 0.62, scene, false);
+  kbTop.rotation.set(-Math.PI / 2, 0, Math.PI / 2);
+  rbox(0.1, 0.03, 0.06, mat(0x1d1f21, { roughness: 0.35 }), W - 0.58, 0.79, DZ - 0.3, scene, 0.014);
+
+  // paper + phone -> Contact
+  const mail = new T.Group(); scene.add(mail); mail.position.set(W - 0.45, 0.777, DZ + 1.0);
+  const paper = picture(0.21, 0.297, card([['CURRICULUM VITAE', 20, '#b3541e'], ['Muhammad Imran Suhaimi', 26, '#1b1b1b', 'Space Grotesk'], ['Hiring a Laravel developer?', 18], ['imrnsuhaimi@gmail.com', 18, '#b3541e']], { w: 360, h: 510, pad: 26 }), 0.25);
+  paper.rotation.set(-Math.PI / 2, 0, -Math.PI / 2 + 0.2); paper.receiveShadow = true; mail.add(paper);
+  rbox(0.075, 0.009, 0.155, mat(0x0c0e10, { roughness: 0.15, metalness: 0.4 }), -0.2, 0.005, 0.22, mail, 0.004).rotation.y = 0.4;
+  rod([0.13, 0.006, -0.1], [0.1, 0.006, 0.04], 0.005, mat(0x1c3f8f, { roughness: 0.3 }), mail);
+  register(mail, $('#contact'), { pos: [1.0, 1.35, DZ + 1.0], at: [W - 0.45, 0.78, DZ + 1.0] });
+
+  // desk lamp, mug, portrait, notebook, a small pot on the sill
+  const LB = [W - 0.22, 0.775, DZ - 1.35], LJ = [W - 0.2, 1.12, DZ - 1.4], LH = [W - 0.4, 1.24, DZ - 1.2];
+  cyl(0.075, 0.085, 0.02, dark, LB[0], 0.785, LB[2]); rod(LB, LJ, 0.009, steel); rod(LJ, LH, 0.009, steel); ball(0.016, dark, ...LJ);
+  const LT = new T.Vector3(W - 0.62, 0.775, DZ - 0.95), lampDir = LT.clone().sub(new T.Vector3(...LH)).normalize();
+  const cone = add(new T.Mesh(new T.ConeGeometry(0.075, 0.12, 24, 1, true), mat(0x1e3a34, { side: T.DoubleSide, roughness: 0.4, metalness: 0.3 })), ...LH, scene, false);
+  cone.quaternion.setFromUnitVectors(UP, lampDir.clone().negate());
+  ball(0.022, glow(0xffd9a0, 3), LH[0] + lampDir.x * 0.03, LH[1] + lampDir.y * 0.03, LH[2] + lampDir.z * 0.03).castShadow = false;
+  const MG = [W - 0.52, DZ - 0.22];
+  cyl(0.038, 0.034, 0.09, mat(0xb3541e, { roughness: 0.3 }), MG[0], 0.82, MG[1]); cyl(0.033, 0.033, 0.004, mat(0x24140b, { roughness: 0.2 }), MG[0], 0.8635, MG[1]);
+  const handle = add(new T.Mesh(new T.TorusGeometry(0.024, 0.006, 8, 16, Math.PI), mat(0xb3541e, { roughness: 0.3 })), MG[0], 0.82, MG[1] + 0.036); handle.rotation.set(0, -Math.PI / 2, -Math.PI / 2);
+  const me = framed(0.16, 0.2, loader.load($('.portrait').src, t => { t.colorSpace = T.SRGBColorSpace; }), 0.25, walnut, 0.012);
+  me.position.set(W - 0.24, 0.913, DZ + 0.55); me.rotation.set(0, -Math.PI / 2 + 0.3, 0); me.rotation.order = 'YXZ'; me.rotation.x = -0.14; scene.add(me);
+  rbox(0.16, 0.018, 0.22, mat(0x16181a, { roughness: 0.7 }), W - 0.3, 0.784, DZ + 1.5, scene, 0.005).rotation.y = -0.2;
+  cyl(0.045, 0.035, 0.07, white, W - 0.07, 1.04, DZ + 0.8);
+  for (let i = 0; i < 7; i++) { const a = i * 0.9, l = ball(0.03, mat(0x5c8a5a, { roughness: 0.5 }), W - 0.07 + Math.sin(a) * 0.025, 1.09 + (i % 3) * 0.012, DZ + 0.8 + Math.cos(a) * 0.025); l.scale.set(1, 0.7, 0.5); l.rotation.y = a; }
+
+  // ---------- left wall: experience board, books (stack), certificates, clock, fan ----------
+  const board = new T.Group(); scene.add(board); board.position.set(-W + 0.03, 1.72, -1.3); board.rotation.y = Math.PI / 2;
+  rbox(1.76, 1.01, 0.03, walnut, 0, 0, -0.004, board, 0.008); box(1.68, 0.93, 0.03, cork, 0, 0, 0, board);
+  const pin = c => mat(c, { roughness: 0.25 });
+  [...document.querySelectorAll('#experience li')].forEach((li, i) => {
+    const [role, org, when] = [li.querySelector('b').textContent, li.childNodes[1].textContent.trim(), li.querySelector('.meta').textContent];
+    const c = picture(0.5, 0.34, card([[when, 20, '#b3541e'], [role, 34, '#1b1b1b', 'Space Grotesk'], [org, 20, '#444']], { w: 480, h: 326 }), 0.25);
+    c.position.set(-0.55 + i * 0.55, 0.14 - (i % 2) * 0.16, 0.018 + i * 0.001); c.rotation.z = (i - 1) * 0.04; c.receiveShadow = true; board.add(c);
+    ball(0.012, pin(0xd43c2c), c.position.x, c.position.y + 0.14, 0.024, board);
+  });
+  for (const [x, y, c, r] of [[-0.6, -0.3, 0xf2d95c, 0.1], [0.62, -0.32, 0xf29ab0, -0.12], [0.1, -0.33, 0x9fd0ff, 0.05]]) {     // sticky notes
+    const n = add(new T.Mesh(new T.PlaneGeometry(0.11, 0.11), mat(c, { roughness: 0.9, emissive: c, emissiveIntensity: 0.12 })), x, y, 0.017, board, false); n.rotation.z = r;
+  }
+  register(board, $('#experience'), { pos: [-0.9, 1.6, -1.3], at: [-W, 1.7, -1.3] });
+
+  const CX = -W + 0.2;                                                  // cabinet under the board
+  rbox(0.36, 0.78, 1.5, flat('#6f8178', 12, { roughness: 0.55 }), CX, 0.5, -1.3, scene, 0.012); rbox(0.39, 0.025, 1.54, oak, CX, 0.9 - 0.0125, -1.3, scene, 0.006);
+  for (const z of [-1.95, -0.65]) for (const x of [CX - 0.13, CX + 0.13]) cyl(0.018, 0.012, 0.11, dark, x, 0.055, z);
+  for (let i = 0; i < 3; i++) { rbox(0.012, 0.7, 0.47, flat('#77897f', 12, { roughness: 0.5 }), CX + 0.183, 0.5, -1.79 + i * 0.49, scene, 0.004); rod([CX + 0.2, 0.62, -1.6 + i * 0.49], [CX + 0.2, 0.5, -1.6 + i * 0.49], 0.006, brass); }
+  const books = new T.Group(); scene.add(books);
+  const spines = ['#b3541e', '#27474e', '#d8c27a', '#7a2b22', '#3d5a80', '#5b7553'];
+  [...document.querySelectorAll('#stack li')].forEach((li, i) => {
+    const h = 0.26 + (i * 7 % 4) * 0.02, col = spines[i % spines.length];
+    const tex = paint(64, 256, (g, w, hh) => {
+      g.fillStyle = col; g.fillRect(0, 0, w, hh); g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(0, 18, w, 3); g.fillRect(0, hh - 21, w, 3);
+      g.translate(w / 2, hh / 2); g.rotate(-Math.PI / 2);
+      g.font = '600 22px "JetBrains Mono", monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillStyle = col === '#d8c27a' ? '#1b1b1b' : '#f3ecdc'; g.fillText(li.textContent, 0, 2);
+    });
+    const side = mat(col, { roughness: 0.7 }), pages = mat(0xe8e0cc), face = new T.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: 0xffffff, emissiveIntensity: 0.22, roughness: 0.7 });
+    const b = add(new T.Mesh(new T.BoxGeometry(0.19 - (i % 3) * 0.012, h, 0.082), [face, side, pages, side, side, side]), CX, 0.9 + h / 2, -1.9 + i * 0.1, books);    // +x face is the spine
+    if (i === 11) { b.rotation.x = -0.16; b.position.z += 0.004; b.position.y += 0.005; }       // the last one leans on its neighbour
+  });
+  rbox(0.14, 0.2, 0.012, dark, CX, 1.0, -1.975, scene, 0.003);          // bookend
+  register(books, $('#stack'), { pos: [-1.2, 1.2, -1.35], at: [-W, 1.02, -1.35] });
+
+  const certs = new T.Group(); scene.add(certs); certs.position.set(-W + 0.03, 1.65, 0.75); certs.rotation.y = Math.PI / 2;
+  [...document.querySelectorAll('#education li')].forEach((li, i) => {
+    const f = framed(0.5, 0.36, card([['UNIVERSITI TEKNOLOGI MARA', 18, '#7a5a1a'], [li.querySelector('b').textContent, 28, '#1b1b1b', 'Space Grotesk'], [li.querySelector('.meta').textContent, 18, '#444']], { w: 560, h: 400, bg: '#f4ecd6', pad: 34 }), 0.25, walnut, 0.035);
+    f.position.x = (i - 0.5) * 0.74; certs.add(f);
+  });
+  register(certs, $('#education'), { pos: [-0.9, 1.6, 0.75], at: [-W, 1.65, 0.75] });
+
+  // wall clock, set to Kuala Lumpur time
+  const clockG = new T.Group(); scene.add(clockG); clockG.position.set(-W + 0.02, 2.2, 2.1); clockG.rotation.y = Math.PI / 2;
+  const rim = cyl(0.17, 0.17, 0.035, dark, 0, 0, 0, clockG, 32); rim.rotation.x = Math.PI / 2;
+  add(new T.Mesh(new T.CircleGeometry(0.155, 32), mat(0xffffff, { map: paint(256, 256, (g, w) => {
+    g.fillStyle = '#efe9da'; g.fillRect(0, 0, w, w); g.translate(w / 2, w / 2); g.fillStyle = '#1b1b1b';
+    for (let i = 0; i < 12; i++) { g.rotate(Math.PI / 6); g.fillRect(-3, -118, 6, i % 3 === 2 ? 26 : 14); }
+  }), roughness: 0.6 })), 0, 0, 0.0185, clockG, false);
+  const hand = (len, wid, c, z) => { const m = new T.Mesh(new T.BoxGeometry(wid, len, 0.004).translate(0, len / 2 - 0.015, 0), mat(c)); m.position.z = z; clockG.add(m); return m; };
+  const hourHand = hand(0.085, 0.012, 0x1b1b1b, 0.021), minHand = hand(0.125, 0.008, 0x1b1b1b, 0.0255), secHand = hand(0.135, 0.003, 0xc0392b, 0.03);
+
+  // standing fan by the door, turning slowly
+  const FX = -2.05, FZ = 2.35, FAN_YAW = 2.2;
+  cyl(0.2, 0.22, 0.035, white, FX, 0.0175, FZ, scene, 28); cyl(0.018, 0.022, 1.15, white, FX, 0.6, FZ);
+  const fanHead = new T.Group(); fanHead.position.set(FX, 1.2, FZ); scene.add(fanHead);
+  const motor = cyl(0.065, 0.055, 0.16, white, 0, 0, -0.06, fanHead); motor.rotation.x = Math.PI / 2;
+  for (const [z, r] of [[0.03, 0.22], [0.09, 0.22], [0.12, 0.15], [0.12, 0.06]]) add(new T.Mesh(new T.TorusGeometry(r, 0.005, 6, 40), steel), 0, 0, z, fanHead);
+  for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; rod([Math.cos(a) * 0.03, Math.sin(a) * 0.03, 0.125], [Math.cos(a) * 0.22, Math.sin(a) * 0.22, 0.09], 0.003, steel, fanHead); }
+  const blades = new T.Group(); blades.position.z = 0.06; fanHead.add(blades);
+  for (let i = 0; i < 3; i++) { const p = new T.Group(); p.rotation.z = i * Math.PI * 2 / 3; blades.add(p); const b = ball(0.1, mat(0x9fb4c0, { roughness: 0.35, transparent: true, opacity: 0.85 }), 0, 0.105, 0, p); b.scale.set(0.7, 1, 0.06); b.rotation.y = 0.35; }
+  cyl(0.03, 0.03, 0.03, white, 0, 0, 0, blades).rotation.x = Math.PI / 2;
+
+  // ---------- light: only what is switched on in the room, plus the city through the blinds ----------
+  scene.add(new T.HemisphereLight(0x8fa6d8, 0x1a120a, 0.22));
+  const signLight = new T.RectAreaLight(0xff7a2a, 7, 2.6, 0.5); signLight.position.set(0, 2.38, -D + 0.12); signLight.lookAt(0, 1.0, 1.5); scene.add(signLight);
+  const street = new T.DirectionalLight(0x8fb0ff, 2.6); street.position.set(W + 4, 4.2, DZ + 1.5); street.target.position.set(-1, 0, DZ - 0.3);
+  Object.assign(street.shadow.camera, { left: -5.2, right: 4.5, top: 3.5, bottom: -3.5, near: 0.5, far: 14 });
+  street.castShadow = true; street.shadow.mapSize.set(2048, 2048); street.shadow.bias = -0.0005; street.shadow.normalBias = 0.02; street.shadow.radius = 2;
+  scene.add(street, street.target);
+  const lamp = new T.SpotLight(0xffc27a, 5, 4, 0.85, 0.6, 1.6); lamp.position.set(LH[0] + lampDir.x * 0.04, LH[1] + lampDir.y * 0.04, LH[2] + lampDir.z * 0.04);
+  lamp.target.position.copy(LT); lamp.castShadow = true; lamp.shadow.mapSize.set(1024, 1024); lamp.shadow.bias = -0.0005; lamp.shadow.camera.near = 0.08;
+  scene.add(lamp, lamp.target);
+  const table = new T.PointLight(0xffa860, 3.2, 6, 1.8); table.position.set(-1.78, 0.8, SB); table.castShadow = true; table.shadow.mapSize.set(512, 512); table.shadow.bias = -0.002; table.shadow.camera.near = 0.16;
+  scene.add(table);
+  table.shadow.autoUpdate = lamp.shadow.autoUpdate = false; table.shadow.needsUpdate = lamp.shadow.needsUpdate = true;   // nothing near the lamps moves: draw their shadows once
+  const screens = new T.PointLight(0x9fc4ff, 0.7, 2.2, 2); screens.position.set(W - 0.7, 1.05, DZ - 0.3); scene.add(screens);
+  const door2 = new T.PointLight(0xffd9a8, 1.1, 6, 1.6); door2.position.set(0.4, 2.3, 2.3); scene.add(door2);      // weak fill so the door end is not black
+
+  // dust in the air
+  const dustGeo = new T.BufferGeometry(), dp = new Float32Array(260 * 3);
+  for (let i = 0; i < dp.length; i += 3) { dp[i] = (rnd() * 2 - 1) * W; dp[i + 1] = rnd() * H; dp[i + 2] = (rnd() * 2 - 1) * D; }
+  dustGeo.setAttribute('position', new T.BufferAttribute(dp, 3));
+  const dust = new T.Points(dustGeo, new T.PointsMaterial({ color: 0xffd9a8, size: 0.01, transparent: true, opacity: 0.4, depthWrite: false }));
+  scene.add(dust);
+
+  // ---------- lens: contact shadows, glow round bright things, grain and a darker frame edge ----------
+  const composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, cam));
+  const ao = new GTAOPass(scene, cam, 2, 2);
+  ao.updateGtaoMaterial({ radius: 0.4, distanceExponent: 1.4, thickness: 1.2, scale: 1.25, samples: 12 });
+  const hideForAO = ao.overrideVisibility.bind(ao);              // the pane is not a wall: keep it out of the contact shading
+  ao.overrideVisibility = () => { hideForAO(); glass.visible = rain.visible = false; };
+  composer.addPass(ao);
+  const bloom = new UnrealBloomPass(new T.Vector2(2, 2), 0.5, 0.55, 0.92); composer.addPass(bloom);
+  composer.addPass(new OutputPass());
+  const film = new ShaderPass({
+    uniforms: { tDiffuse: { value: null }, time: { value: 0 } },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: `uniform sampler2D tDiffuse; uniform float time; varying vec2 vUv;
+      void main(){ vec4 c = texture2D(tDiffuse, vUv); vec2 d = vUv - .5;
+        c.rgb *= 1. - dot(d, d) * .85;
+        c.rgb += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233)) + time) * 43758.5453) - .5) * .04;
+        gl_FragColor = c; }`,
+  });
+  composer.addPass(film);
+
+  function tick(t) {                     // everything that moves by itself
+    rainTex.offset.y = t * 0.015;
+    blades.rotation.z = t * 11; fanHead.rotation.y = FAN_YAW + Math.sin(t * 0.35) * 0.55;
+    const f = 1 + Math.sin(t * 13) * 0.015 - (Math.sin(t * 1.3) > 0.996 ? 0.3 : 0);      // the sign hums, and now and then dips
+    sign.material.color.setScalar(2.4 * f); signLight.intensity = 7 * f;
+    dust.rotation.y = t * 0.01; dust.position.y = Math.sin(t * 0.2) * 0.05;
+    film.uniforms.time.value = t % 10;
+    const now = new Date(Date.now() + 8 * 3600e3), s = now.getUTCSeconds(), m = now.getUTCMinutes() + s / 60, hr = now.getUTCHours() % 12 + m / 60;
+    secHand.rotation.z = -s / 60 * Math.PI * 2; minHand.rotation.z = -m / 60 * Math.PI * 2; hourHand.rotation.z = -hr / 12 * Math.PI * 2;
+  }
+
+  // ---------- camera: drag to look, keys to walk, stations to jump ----------
+  const EYE = 1.55, stations = [
+    { pos: [0, EYE, 2.6], at: [0, 1.45, -D] },
+    { pos: [0, EYE, -0.9], at: [0, 1.5, -D] },
+    { pos: [0.6, EYE, DZ + 0.3], at: [W, 1.1, DZ] },
+    { pos: [-0.5, EYE, -0.6], at: [-W, 1.4, -0.6] },
+  ];
+  const pos = new T.Vector3(0, EYE, 3.0), want = pos.clone();
+  let yaw = 0, pitch = 0, wantYaw = 0, wantPitch = 0;
+  function fly({ pos: p, at }) {
+    want.set(...p);
+    const dx = at[0] - p[0], dy = at[1] - p[1], dz = at[2] - p[2], y = Math.atan2(-dx, -dz);
+    wantYaw += Math.atan2(Math.sin(y - wantYaw), Math.cos(y - wantYaw));        // turn the short way round
+    wantPitch = Math.atan2(dy, Math.hypot(dx, dz));
+  }
+  fly(stations[0]);
+
+  const keys = new Set(), ray = new T.Raycaster(), ptr = new T.Vector2();
+  let down = null, hover = null, touched = false;
+  const tip = $('#tip');
+  function pick(e) {
+    ptr.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+    ray.setFromCamera(ptr, cam);
+    return ray.intersectObjects(hits, false)[0]?.object.userData.item ?? null;
+  }
+  function setHover(item, e) {
+    if (hover !== item) { if (hover && hover !== current) hover.edge.visible = false; hover = item; if (item) item.edge.visible = true; }
+    canvas.classList.toggle('point', !!item);
+    tip.style.display = item ? 'block' : 'none';
+    if (item) { tip.textContent = item.label; tip.style.left = e.clientX + 'px'; tip.style.top = e.clientY + 'px'; }
+  }
+  function used() { if (!touched) { touched = true; $('#hint').style.opacity = 0; } }
+  const slack = e => e.pointerType === 'mouse' ? 6 : 12;      // how far a press may wander and still be a click
+  canvas.addEventListener('pointerdown', e => {
+    if (down || e.button !== 0) return;                        // one finger, left button only
+    down = { id: e.pointerId, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, moved: 0 }; canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (down) {
+      if (e.pointerId !== down.id) return;
+      const dx = e.clientX - down.x, dy = e.clientY - down.y;
+      down.moved = Math.max(down.moved, Math.hypot(e.clientX - down.sx, e.clientY - down.sy)); down.x = e.clientX; down.y = e.clientY;
+      if (down.moved > slack(e)) { wantYaw += dx * 0.004; wantPitch = T.MathUtils.clamp(wantPitch + dy * 0.004, -1.1, 1.1); setHover(null); used(); }
+    } else if (e.pointerType === 'mouse') setHover(pick(e), e);
+  });
+  canvas.addEventListener('pointerup', e => {
+    if (!down || e.pointerId !== down.id) return;
+    const click = down.moved <= slack(e); down = null;
+    if (click) { const item = pick(e); if (item) open(item); else close(); }
+  });
+  for (const ev of ['pointercancel', 'lostpointercapture']) canvas.addEventListener(ev, () => { down = null; });
+  canvas.addEventListener('pointerleave', () => setHover(null));
+  addEventListener('blur', () => keys.clear());
+
+  // ---------- panel ----------
+  const panel = $('#panel'), body = $('#body');
+  let current = null, opener = null;
+  function open(item, focus = false) {
+    if (current) current.edge.visible = false;
+    current = item; item.edge.visible = true;
+    $('#ptitle').textContent = item.label;
+    const copy = item.el.cloneNode(true);
+    copy.querySelectorAll('[id]').forEach(n => n.removeAttribute('id')); copy.removeAttribute('id');
+    body.replaceChildren(copy); body.scrollTop = 0;
+    const isProj = projects.includes(item);
+    $('#prev').hidden = $('#next').hidden = !isProj;
+    panel.classList.add('open'); fly(item.view); used();
+    if (focus) $('#close').focus();
+  }
+  function close() {
+    if (!current) return;
+    const inside = panel.contains(document.activeElement);    // ask before hiding: hiding moves focus to body
+    current.edge.visible = false; current = null; panel.classList.remove('open');
+    if (opener && inside) opener.focus();
+    opener = null;
+  }
+  const step = d => open(projects[(projects.indexOf(current) + d + projects.length) % projects.length]);
+  $('#close').onclick = close; $('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1);
+  const byId = id => id === 'work' ? projects[0] : items.find(i => i.el.id === id);
+  $('#nav').addEventListener('click', e => { const id = e.target.dataset.open; if (id) { opener = e.target; open(byId(id), true); } });
+  function go(i) { close(); fly(stations[i]); used(); }
+  $('#bar').addEventListener('click', e => { if (e.target.dataset.go) go(+e.target.dataset.go); });
+
+  // ---------- sound: soft room hum, made in the browser, off until asked ----------
+  let audio = null;
+  function sound() {
+    const on = $('#snd').getAttribute('aria-pressed') !== 'true';
+    $('#snd').setAttribute('aria-pressed', on);
+    if (!audio) {
+      const ctx = new AudioContext(), buf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate), d = buf.getChannelData(0);
+      let last = 0; for (let i = 0; i < d.length; i++) { last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02; d[i] = last * 3.5; }   // brown noise
+      const src = ctx.createBufferSource(), lp = ctx.createBiquadFilter(), gain = ctx.createGain();
+      src.buffer = buf; src.loop = true; lp.type = 'lowpass'; lp.frequency.value = 900; gain.gain.value = 0;
+      src.connect(lp).connect(gain).connect(ctx.destination); src.start(); audio = { ctx, gain };
+    }
+    audio.gain.gain.setTargetAtTime(on ? 0.25 : 0, audio.ctx.currentTime, 0.4);
+  }
+  $('#snd').onclick = sound;
+
+  // ---------- graphics: Low and Medium draw fewer, chunkier pixels; Low also drops shadows and contact shading ----------
+  const levels = [['Low', 480], ['Medium', 720], ['High', 0]];
+  let level = innerWidth < 700 || matchMedia('(pointer: coarse)').matches ? 0 : 1;
+  function resize() {
+    const [name, lines] = levels[level], full = Math.min(devicePixelRatio, 2), pr = lines ? Math.min(full, lines / innerHeight) : full, rich = level > 0;
+    renderer.setPixelRatio(pr); renderer.setSize(innerWidth, innerHeight, false);
+    composer.setPixelRatio(pr); composer.setSize(innerWidth, innerHeight);
+    ao.enabled = rich; street.visible = rich;          // without shadows the street light would pour through the walls
+    if (renderer.shadowMap.enabled !== rich) {
+      renderer.shadowMap.enabled = rich;
+      scene.traverse(o => { if (o.material) [].concat(o.material).forEach(m => { m.needsUpdate = true; }); });
+    }
+    cam.aspect = innerWidth / innerHeight; cam.fov = cam.aspect < 1 ? 82 : 60; cam.updateProjectionMatrix();
+    $('#gfx').textContent = 'Graphics: ' + name;
+  }
+  $('#gfx').onclick = () => { level = (level + 1) % levels.length; resize(); };
+  addEventListener('resize', resize); resize();
+
+  // ---------- text version ----------
+  const text = on => { root.classList.toggle('text', on); if (audio) audio.ctx[on ? 'suspend' : 'resume'](); if (on) { close(); scrollTo(0, 0); $('#back').focus(); } else $('#txt').focus(); };
+  $('#txt').onclick = () => text(true); $('#back').onclick = () => text(false);
+
+  addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey || root.classList.contains('text')) return;
+    const k = e.key.toLowerCase();
+    if (k === 'escape') return close();
+    if (e.target.closest?.('button,a,#body')) { if (k.startsWith('arrow') || k === ' ' || k === 'enter') return; }   // leave focused controls and panel scrolling alone
+    if (k >= '1' && k <= '4') go(+k - 1);
+    else if (k === 'm') sound();
+    else if (k === 't') text(true);
+    else if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) { keys.add(k); e.preventDefault(); used(); }
+  });
+  addEventListener('keyup', e => keys.delete(e.key.toLowerCase()));
+
+  // ---------- loop ----------
+  const clock = new T.Clock();
+  renderer.setAnimationLoop(() => {
+    const dt = Math.min(clock.getDelta(), 0.05);
+    if (document.hidden || root.classList.contains('text')) return;
+    const f = (keys.has('w') || keys.has('arrowup') ? 1 : 0) - (keys.has('s') || keys.has('arrowdown') ? 1 : 0);
+    const r = (keys.has('d') || keys.has('arrowright') ? 1 : 0) - (keys.has('a') || keys.has('arrowleft') ? 1 : 0);
+    if (f || r) {
+      want.x += (-Math.sin(yaw) * f + Math.cos(yaw) * r) * 2.2 * dt;
+      want.z += (-Math.cos(yaw) * f - Math.sin(yaw) * r) * 2.2 * dt;
+      want.y = EYE;
+    }
+    want.x = T.MathUtils.clamp(want.x, -1.9, 1.45); want.z = T.MathUtils.clamp(want.z, -2.2, 2.8);   // stay off the furniture
+    const k = calm ? 1 : 1 - Math.exp(-dt * 5);
+    pos.lerp(want, k); yaw += (wantYaw - yaw) * k; pitch += (wantPitch - pitch) * k;
+    cam.position.copy(pos); cam.rotation.set(pitch, yaw, 0);
+    tick(calm ? 0 : clock.elapsedTime);
+    composer.render(dt);
+  });
+  const veil = $('#load'); veil.style.opacity = 0; setTimeout(() => veil.remove(), 900);
+}
+</script>
+</body>
+</html>
